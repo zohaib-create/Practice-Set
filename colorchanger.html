@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color-Changer</title>
+    <style>
+      h1 {
+        font-size: 3rem;
+        transition: color 0.3s ease;
+        color: white;
+      }
+      body {
+        transition: all 0.5s;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="colorName"></h1>
+  </body>
+
+  <script>
+    let colors = [
+      { hex: "#0B0C10", name: "Deep Black" },
+      { hex: "#1F2833", name: "Dark Charcoal" },
+      { hex: "#2C3E50", name: "Midnight Blue" },
+      { hex: "#212F3C", name: "Steel Navy" },
+      { hex: "#1C2833", name: "Charcoal Shadow" },
+      { hex: "#273746", name: "Graphite Gray" },
+      { hex: "#2E4053", name: "Dark Slate Blue" },
+      { hex: "#283747", name: "Shadow Blue" },
+      { hex: "#34495E", name: "Slate Gray" },
+      { hex: "#22313F", name: "Deep Ocean" },
+      { hex: "#1B2631", name: "Dark Slate" },
+      { hex: "#212F3D", name: "Deep Blue Gray" },
+      { hex: "#424949", name: "Carbon Gray" },
+      { hex: "#4D5656", name: "Steel Shadow" },
+      { hex: "#515A5A", name: "Iron Gray" },
+      { hex: "#633974", name: "Dark Orchid" },
+      { hex: "#4A235A", name: "Purple Night" },
+      { hex: "#512E5F", name: "Deep Violet" },
+      { hex: "#641E16", name: "Deep Maroon" },
+      { hex: "#7B241C", name: "Brick Red" },
+      { hex: "#7E5109", name: "Burnt Brown" },
+      { hex: "#784212", name: "Dark Amber" },
+      { hex: "#6E2C00", name: "Coffee Brown" },
+      { hex: "#145A32", name: "Forest Green" },
+      { hex: "#0E6655", name: "Teal Shadow" },
+      { hex: "#117864", name: "Dark Sea Green" },
+      { hex: "#1B4F72", name: "Navy Steel" },
+      { hex: "#2C3E50", name: "Ink Blue" },
+      { hex: "#283747", name: "Shadow Graphite" },
+      { hex: "#2E4053", name: "Dark Ink" },
+      { hex: "#17202A", name: "Jet Black" },
+      { hex: "#1A1A1D", name: "Midnight Shadow" },
+      { hex: "#2C2C34", name: "Ash Gray" },
+      { hex: "#302F2F", name: "Smoky Black" },
+      { hex: "#353535", name: "Dim Gray" },
+      { hex: "#3E3E3E", name: "Charcoal Smoke" },
+      { hex: "#443737", name: "Iron Rust" },
+      { hex: "#3B3B58", name: "Deep Indigo" },
+      { hex: "#2A2A72", name: "Royal Shadow" },
+      { hex: "#1E2761", name: "Navy Night" },
+      { hex: "#3A3A52", name: "Foggy Blue" },
+      { hex: "#16213E", name: "Abyss Blue" },
+      { hex: "#1A1A40", name: "Dark Sapphire" },
+      { hex: "#0D1B2A", name: "Deep Abyss" },
+      { hex: "#1B263B", name: "Cold Iron" },
+      { hex: "#232931", name: "Ashen Black" },
+      { hex: "#2C2E43", name: "Twilight Indigo" },
+      { hex: "#393E46", name: "Gunmetal Gray" },
+      { hex: "#222831", name: "Cinder Gray" },
+      { hex: "#121212", name: "Pure Black" },
+      { hex: "#1C1C1C", name: "Nightfall" },
+    ];
+
+    let heading = document.querySelector(".colorName");
+    let value = 0;
+    let body = document.querySelector("body");
+    window.addEventListener("click", () => {
+      body.style.background = colors[value].hex;
+      heading.innerHTML = colors[value].name;
+      value++;
+      if (value > colors.length - 1) {
+        value = 0;
+      }
+    });
+    setInterval(() => {
+      body.style.background = colors[value].hex;
+      heading.innerHTML = colors[value].name;
+      value++;
+      if (value > colors.length - 1) {
+        value = 0;
+      }
+    }, 1000);
+  </script>
+</html>

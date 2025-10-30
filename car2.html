@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Html</title>
+    <style>
+      img {
+        transition: all 0.1s linear;
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn3-nVedOaOoVizTBMU3sd0Ym9JEiRDxSn4Q&s"
+      alt=""
+    />
+
+    <script>
+      let x = 0;
+      let y = 0;
+      let car = document.querySelector("img");
+      window.addEventListener("keydown", (e) => {
+        let k = e.key;
+        const carWidth = car.offsetWidth;
+        const screenWidth = window.innerWidth - carWidth;
+        const screenHeight = window.innerHeight;
+
+        let audio = new Audio("horn.mp3");
+        audio.play();
+
+        if (k == "ArrowRight") {
+          if (x < screenWidth) {
+            x += 10;
+            car.style.transform = `translateX(${x}px)`;
+          } else {
+            x = 0;
+            car.style.transform = `translateX(${x}px)`;
+          }
+        } else if (k == "ArrowLeft") {
+          if (x > 0) {
+            x -= 10;
+            car.style.transform = `translateX(${x}px)`;
+          }
+        } else if (k == "Shift") {
+          if (x < screenWidth) {
+            x += 30;
+            car.style.transform = `translateX(${x}px)`;
+          } else {
+            x = 0;
+            car.style.transform = `translateX(${x}px)`;
+          }
+        }
+
+        //dhaskjdaskd
+        if (k == "ArrowDown") {
+          if (y < screenHeight) {
+            y += 10;
+            car.style.transform = `translateY(${y}px)`;
+          } else {
+            y = 0;
+            car.style.transform = `translateY(${y}px)`;
+          }
+        }
+        if (k == "ArrowUp") {
+          if (y > 0) {
+            y -= 10;
+            car.style.transform = `translateY(${y}px)`;
+          } else if (y < 0) {
+            y += 10;
+            car.style.transform = `translateY(${y}px)`;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

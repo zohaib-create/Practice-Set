@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <h1 class="text-center display-1">
+      WindowPixels : <span class="size"></span>px
+    </h1>
+
+    <script>
+      let size = document.querySelector(".size");
+      let colors = ["green", "blue", "red", "cyan", "purple", "yellow"];
+      let count = 0;
+
+      window.addEventListener("resize", () => {
+        size.innerHTML = window.innerWidth;
+        size.style.color = colors[count];
+        count++;
+        if (count > colors.length - 1) {
+          count = 0;
+        }
+      });
+    </script>
+  </body>
+</html>

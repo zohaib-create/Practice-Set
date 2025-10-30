@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .beech {
+        height: 100vh;
+        margin: 50px auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .beech2 {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container text-center beech">
+      <h1 class="display-1 heading">0</h1>
+      <div class="d-flex gap-2">
+        <button class="btn btn-danger dec">Decrease</button>
+        <button class="btn btn-warning war">Reset</button>
+        <button class="btn btn-success inc">Increase</button>
+      </div>
+    </div>
+
+    <script>
+      let count = document.querySelector(".heading");
+      let btns = document.querySelectorAll(".btn");
+      let num = 0;
+      btns.forEach((item, index) => {
+        item.addEventListener("click", () => {
+          if (index == 0) {
+            num--;
+            count.innerHTML = num;
+          } else if (index == 1) {
+            num = 0;
+            count.innerHTML = num;
+          } else {
+            num++;
+            count.innerHTML = num;
+          }
+        });
+      });
+
+      //   increase.addEventListener("click", () => {
+      //     display++;
+      //     count.innerHTML = display;
+      //   });
+      //   decrease.addEventListener("click", () => {
+      //     display--;
+      //     count.innerHTML = display;
+      //   });
+      //   reset.addEventListener("click", () => {
+      //     display = 0;
+      //     count.innerHTML = display;
+      //   });
+    </script>
+  </body>
+</html>

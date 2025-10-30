@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drums</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      .press {
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset,
+          rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+        scale: 0.95;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="container row justify-content-center align-items-center min-vh-100 mx-auto"
+    >
+      <div class="col-md-3">
+        <div class="card">
+          <img
+            src="https://icons.iconarchive.com/icons/icons-land/musical/256/Goblet-Drum-icon.png"
+            width="100%"
+            alt=""
+          />
+          <h1 class="text-center">W</h1>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div
+          class="card d-flex flex-column justify-content-start align-items-center"
+        >
+          <img
+            class=""
+            src="https://cdn-icons-png.freepik.com/256/2466/2466828.png?semt=ais_white_label"
+            alt=""
+          />
+          <h1 class="text-center">A</h1>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <img
+            src="https://images.vexels.com/media/users/3/140110/isolated/lists/6b64fc3c6934288c64d9e322e67a0c8b-drumset-cartoon.png"
+            alt=""
+          />
+          <h1 class="text-center">S</h1>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <img
+            src="https://images.vexels.com/media/users/3/212388/isolated/lists/f4e7d8d699f2738c3af6a163658c26ae-colorful-drum-hand-drawn-symbol.png"
+            alt=""
+          />
+          <h1 class="text-center">D</h1>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let cards = document.querySelectorAll(".card");
+      window.addEventListener("keydown", (eventObject) => {
+        if (eventObject.key == "W" || eventObject.key == "w") {
+          cards[0].classList.add("press");
+          let s1 = new Audio("sound 1.mp3");
+          s1.play();
+        } else if (eventObject.key == "A" || eventObject.key == "a") {
+          cards[1].classList.add("press");
+          let s2 = new Audio("sound 2.mp3");
+          s2.play();
+        } else if (eventObject.key == "S" || eventObject.key == "s") {
+          cards[2].classList.add("press");
+          let s3 = new Audio("sound 3.mp3");
+          s3.play();
+        } else if (eventObject.key == "D" || eventObject.key == "d") {
+          cards[3].classList.add("press");
+          let s4 = new Audio("sound 4.mp3");
+          s4.play();
+        }
+      });
+      window.addEventListener("keyup", (e) => {
+        if (e.key == "W" || e.key == "w") {
+          cards[0].classList.remove("press");
+        } else if (e.key == "A" || e.key == "a") {
+          cards[1].classList.remove("press");
+        } else if (e.key == "S" || e.key == "s") {
+          cards[2].classList.remove("press");
+        } else if (e.key == "D" || e.key == "d") {
+          cards[3].classList.remove("press");
+        }
+      });
+    </script>
+  </body>
+</html>
